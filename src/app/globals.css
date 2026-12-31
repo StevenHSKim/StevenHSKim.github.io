@@ -9,7 +9,7 @@
 
 body {
   margin: 0;
-  padding: 50px;
+  padding: 144px 50px 50px;
   background-color: #fff;
   color: #3d3d3d;
   font:
@@ -93,8 +93,8 @@ small {
 /* 왼쪽: 스크롤해도 제자리에 있습니다 */
 .side {
   position: sticky;
-  top: 50px;
-  height: calc(100vh - 80px);
+  top: 144px;
+  height: calc(100vh - 174px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -212,6 +212,10 @@ section {
 }
 
 @media print, screen and (max-width: 860px) {
+  body {
+    padding: 50px;
+  }
+
   .wrapper {
     display: flex;
     flex-direction: column;
