@@ -1,0 +1,271 @@
+/*
+  Minimal 테마(https://github.com/orderedlist/minimal, Steve Smith)를 바탕으로 수정했습니다.
+  이 파일의 라이선스: CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/)
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 50px;
+  background-color: #fff;
+  color: #3d3d3d;
+  font:
+    16px/1.6 var(--font-main),
+    "AppleMyungjo",
+    "Batang",
+    serif;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 20px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h1 {
+  color: #1a1a1a;
+  font-size: 30px;
+}
+
+h1 small {
+  margin-left: 10px;
+  color: #6f6f6f;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+h2 {
+  margin-bottom: 22px;
+  color: #1a1a1a;
+  font-size: 22px;
+}
+
+h3 {
+  margin-bottom: 4px;
+  color: #1a1a1a;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+p {
+  margin: 0 0 20px;
+}
+
+a {
+  color: #267cb9;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #069;
+}
+
+a:focus-visible {
+  outline: 2px solid #267cb9;
+  outline-offset: 2px;
+}
+
+strong,
+b {
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+small {
+  font-size: 11px;
+}
+
+/* 전체 너비: 왼쪽 260px + 간격 80px + 오른쪽 나머지 */
+.wrapper {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  column-gap: 80px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* 왼쪽: 스크롤해도 제자리에 있습니다 */
+.side {
+  position: sticky;
+  top: 50px;
+  height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.side footer p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.photo {
+  display: block;
+  width: 165px;
+  height: 220px;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.role {
+  margin-bottom: 18px;
+  color: #393939;
+  line-height: 1.5;
+}
+
+.contacts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 0;
+  color: #595959;
+}
+
+.contacts svg {
+  flex: none;
+  color: #8a8a8a;
+}
+
+.contacts a:hover,
+.contacts a:hover svg {
+  color: #069;
+}
+
+/* 오른쪽: 본문 */
+section {
+  margin-top: 48px;
+}
+
+/* 항목 하나를 옅은 세로선으로 묶습니다 */
+.entry {
+  margin-bottom: 26px;
+  padding-left: 18px;
+  border-left: 2px solid #e8e8e8;
+  transition: border-color 0.2s;
+}
+
+.entry:hover {
+  border-color: #b9d3e4;
+}
+
+/* 층 나누기: 제목(진하게) > 직함·소속 > 메모 > 설명 글(작고 옅게) */
+.subtitle {
+  color: #333;
+}
+
+.note {
+  color: #555;
+  font-size: 15.5px;
+  font-style: italic;
+}
+
+.details {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+  color: #606060;
+  font-size: 15.5px;
+}
+
+.details li + li {
+  margin-top: 3px;
+}
+
+.details li::marker {
+  color: #8a8a8a;
+  font-size: 1.15em;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.date {
+  flex: none;
+  color: #6f6f6f;
+  font-size: 14px;
+}
+
+.links {
+  display: flex;
+  font-size: 15px;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+@media print, screen and (max-width: 860px) {
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+    max-width: 640px;
+  }
+
+  /* 프로필은 맨 위, 저작권 표시는 맨 아래로 보냅니다 */
+  .side {
+    display: contents;
+  }
+
+  main {
+    margin: 30px 0;
+    padding: 30px 0 10px;
+    border: 1px solid #e5e5e5;
+    border-width: 1px 0;
+  }
+
+  .side footer {
+    order: 1;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  body {
+    padding: 30px 20px;
+  }
+
+  .photo {
+    width: 120px;
+    height: 160px;
+  }
+
+  .contacts a {
+    padding: 7px 0;
+  }
+
+  .entry {
+    padding-left: 14px;
+  }
+
+  /* 좁은 화면에서는 날짜를 제목 아래로 내립니다 */
+  .head {
+    display: block;
+  }
+}
+
+@media print {
+  body {
+    padding: 0.4in;
+    font-size: 11pt;
+  }
+
+  .entry {
+    break-inside: avoid;
+  }
+}
